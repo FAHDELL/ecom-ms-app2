@@ -1,0 +1,17 @@
+1️⃣ Définir correctement VAULT_ADDR
+  $env:VAULT_ADDR="http://127.0.0.1:8200"
+Vérifie :
+  echo $env:VAULT_ADDR
+  
+2️⃣ Se connecter à Vault (obligatoire)
+  .\vault login
+  Colle le token (root token ou token AppRole).
+  
+3️⃣ Réessayer la commande KV(defenir key/value)
+  .\vault kv put secret/billing-service user.username=fahd user.password=123456
+
+4️⃣ Vérification
+  .\vault kv get secret/billing-service
+
+
+
