@@ -1,0 +1,83 @@
+/* You can add global styles to this file, and also import other style files */
+@import "bootstrap-icons/font/bootstrap-icons.min.css";
+
+:root {
+  --primary-color: #4f46e5; /* Indigo vibrant */
+  --secondary-color: #818cf8;
+  --accent-color: #10b981; /* Vert émeraude */
+  --bg-color: #f3f4f6; /* Gris très clair */
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --white: #ffffff;
+  --card-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --hover-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+  font-family: "Poppins", sans-serif;
+}
+
+/* Amélioration globale des boutons */
+.btn {
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-success {
+  background-color: var(--accent-color);
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+}
+
+/* Style commun pour les conteneurs de tables */
+.modern-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 2rem;
+  margin-top: 2rem;
+  border: none;
+}
+
+/* Styles pour les badges subtils (si Bootstrap < 5.3) */
+.bg-indigo-light {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+}
+
+.bg-indigo {
+  background-color: #4f46e5;
+}
+
+/* Lien de retour au survol */
+.hover-link:hover {
+  color: var(--primary-color) !important;
+  text-decoration: underline !important;
+}
+
+/* Avatar générique pour produits */
+.avatar-circle.bg-indigo-light {
+  background: #eef2ff;
+  color: #4338ca;
+}

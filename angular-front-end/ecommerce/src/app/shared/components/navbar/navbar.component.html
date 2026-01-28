@@ -1,0 +1,50 @@
+    <mat-toolbar class="navbar">
+      <div class="navbar-container">
+        <div class="logo">
+          <mat-icon class="logo-icon">shopping_cart</mat-icon>
+          <span class="logo-text">E-Commerce</span>
+        </div>
+        
+        <nav class="nav-links">
+          <a mat-button routerLink="/home" routerLinkActive="active">
+            <mat-icon>home</mat-icon>
+            <span>Accueil</span>
+          </a>
+          <a mat-button routerLink="/customers" routerLinkActive="active">
+            <mat-icon>people</mat-icon>
+            <span>Clients</span>
+          </a>
+          <a mat-button routerLink="/products" routerLinkActive="active">
+            <mat-icon>inventory_2</mat-icon>
+            <span>Produits</span>
+          </a>
+          <a mat-button routerLink="/orders" routerLinkActive="active">
+            <mat-icon>receipt_long</mat-icon>
+            <span>Commandes</span>
+          </a>
+        </nav>
+
+        <button mat-icon-button [matMenuTriggerFor]="menu" class="menu-button">
+          <mat-icon>menu</mat-icon>
+        </button>
+      </div>
+    </mat-toolbar>
+
+    <mat-menu #menu="matMenu">
+      <a mat-menu-item routerLink="/home">
+        <mat-icon>home</mat-icon>
+        <span>Accueil</span>
+      </a>
+      <a mat-menu-item routerLink="/customers">
+        <mat-icon>people</mat-icon>
+        <span>Clients</span>
+      </a>
+      <a mat-menu-item routerLink="/products">
+        <mat-icon>inventory_2</mat-icon>
+        <span>Produits</span>
+      </a>
+      <a mat-menu-item routerLink="/orders">
+        <mat-icon>receipt_long</mat-icon>
+        <span>Commandes</span>
+      </a>
+    </mat-menu>

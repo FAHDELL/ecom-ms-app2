@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="modern-card" *ngIf="customer">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="text-primary fw-bold">Customers List</h3>
+      <span class="badge bg-light text-dark border"
+        >{{ customer.length }} records</span
+      >
+    </div>
+
+    <div class="table-responsive">
+      <table class="table custom-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of customer">
+            <td class="fw-bold text-muted">#{{ c.id }}</td>
+            <td>
+              <div class="d-flex align-items-center">
+                <div class="avatar-circle me-2">{{ c.name.charAt(0) }}</div>
+                {{ c.name }}
+              </div>
+            </td>
+            <td>{{ c.email }}</td>
+            <td class="text-end">
+              <button
+                class="btn btn-sm btn-outline-primary"
+                (click)="getOrders(c)"
+              >
+                <i class="bi bi-cart-check"></i> View Orders
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

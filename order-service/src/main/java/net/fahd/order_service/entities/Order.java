@@ -26,4 +26,12 @@ public class Order {
     private Customer customer;
     @OneToMany(mappedBy = "order")
     private List<ProductItem> ProductItems;
+
+    public double getTotal(){
+        double total = 0;
+        for(ProductItem productItem : ProductItems){
+            total += productItem.getAmount();
+        }
+        return total;
+    }
 }

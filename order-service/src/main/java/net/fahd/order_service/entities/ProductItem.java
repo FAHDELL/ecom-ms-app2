@@ -26,4 +26,8 @@ public class ProductItem {
     @JoinColumn(name = "order_id")
     @JsonIgnore
     private Order order;
+
+    public double getAmount() {
+        return price * quantity*(1-discount);
+    }
 }

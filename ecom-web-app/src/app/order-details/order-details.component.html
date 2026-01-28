@@ -1,0 +1,115 @@
+<div class="container mt-4" *ngIf="Orderdetails">
+  <div class="mb-4">
+    <a
+      routerLink="/orders/{{ Orderdetails.customer.id }}"
+      class="text-decoration-none text-muted"
+    >
+      <i class="bi bi-arrow-left"></i> Back to Orders
+    </a>
+    <h2 class="mt-2 fw-bold">
+      Order Details <span class="text-primary">#{{ orderId }}</span>
+    </h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm h-100 info-card">
+        <div class="card-body p-4">
+          <h5 class="card-title text-uppercase text-muted mb-4 small fw-bold">
+            Customer Info
+          </h5>
+
+          <div class="d-flex align-items-center mb-4">
+            <div
+              class="avatar-lg bg-light text-primary rounded-circle d-flex align-items-center justify-content-center fs-4 me-3"
+              style="width: 60px; height: 60px"
+            >
+              <i class="bi bi-person"></i>
+            </div>
+            <div>
+              <h5 class="mb-0 fw-bold">{{ Orderdetails.customer.name }}</h5>
+              <small class="text-muted"
+                >ID: {{ Orderdetails.customer.id }}</small
+              >
+            </div>
+          </div>
+
+          <div class="info-item mb-3">
+            <label class="d-block text-muted small">Email</label>
+            <span class="fw-medium">{{ Orderdetails.customer.email }}</span>
+          </div>
+          <div class="info-item mb-3">
+            <label class="d-block text-muted small">Order Date</label>
+            <span class="fw-medium">{{
+              Orderdetails.createdAt | date: "mediumDate"
+            }}</span>
+          </div>
+          <div class="info-item">
+            <label class="d-block text-muted small">Status</label>
+            <span class="badge rounded-pill bg-warning text-dark px-3 py-2">
+              {{ Orderdetails.Status }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white border-0 py-3 px-4">
+          <h5 class="mb-0 fw-bold">Order Items</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="bg-light">
+                <tr>
+                  <th class="ps-4">Product</th>
+                  <th class="text-center">Qty</th>
+                  <th class="text-end">Unit Price</th>
+                  <th class="text-end">Discount</th>
+                  <th class="text-end pe-4">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let pi of Orderdetails.ProductItems">
+                  <td class="ps-4">
+                    <div class="fw-bold">{{ pi.product.name }}</div>
+                    <small class="text-muted">Ref: {{ pi.product.id }}</small>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-light text-dark border">{{
+                      pi.product.qte
+                    }}</span>
+                  </td>
+                  <td class="text-end">
+                    {{ pi.product.price | currency: "USD" }}
+                  </td>
+                  <td class="text-end text-danger">
+                    {{ pi.discount > 0 ? (pi.discount | percent) : "-" }}
+                  </td>
+                  <td class="text-end pe-4 fw-bold">
+                    {{ pi.amount | currency: "USD" }}
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot class="bg-light">
+                <tr>
+                  <td
+                    colspan="4"
+                    class="text-end py-3 text-muted text-uppercase small fw-bold"
+                  >
+                    Total Amount
+                  </td>
+                  <td class="text-end py-3 pe-4 fs-5 fw-bold text-primary">
+                    {{ Orderdetails.total | currency: "USD" }}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

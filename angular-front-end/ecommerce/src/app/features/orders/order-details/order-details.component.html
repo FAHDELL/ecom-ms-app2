@@ -1,0 +1,133 @@
+<div class="container">
+      <div class="header">
+        <button mat-icon-button routerLink="/orders" class="back-button">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>Détails de la commande #{{ order?.id }}</h1>
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        <mat-spinner></mat-spinner>
+      </div>
+
+      <div *ngIf="!loading && order" class="content">
+        <div class="info-cards">
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar class="header-icon">person</mat-icon>
+              <mat-card-title>Informations Client</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="info-row">
+                <span class="label">Nom:</span>
+                <span class="value">{{ order.customer?.name }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Email:</span>
+                <span class="value">{{ order.customer?.email }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">ID Client:</span>
+                <span class="value">#{{ order.customerId }}</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar class="header-icon">shopping_bag</mat-icon>
+              <mat-card-title>Informations Commande</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="info-row">
+                <span class="label">Date:</span>
+                <span class="value">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">Statut:</span>
+                <mat-chip [class]="'status-' + order.status.toLowerCase()">
+                  {{ getStatusLabel(order.status) }}
+                </mat-chip>
+              </div>
+              <div class="info-row">
+                <span class="label">Articles:</span>
+                <span class="value">{{ order.productItems?.length }} article(s)</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <mat-card class="products-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar class="header-icon">inventory_2</mat-icon>
+            <mat-card-title>Articles de la commande</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <table mat-table [dataSource]="order.productItems" class="products-table">
+              <ng-container matColumnDef="product">
+                <th mat-header-cell *matHeaderCellDef>Produit</th>
+                <td mat-cell *matCellDef="let item">
+                  <div class="product-cell">
+                    <mat-icon>laptop_mac</mat-icon>
+                    <div>
+                      <div class="product-name">{{ item.product?.name }}</div>
+                      <div class="product-ref">Réf: #{{ item.productId }}</div>
+                    </div>
+                  </div>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="price">
+                <th mat-header-cell *matHeaderCellDef>Prix unitaire</th>
+                <td mat-cell *matCellDef="let item">
+                  {{ item.price | currency:'EUR':'symbol':'1.2-2' }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="quantity">
+                <th mat-header-cell *matHeaderCellDef>Quantité</th>
+                <td mat-cell *matCellDef="let item">
+                  <span class="quantity">{{ item.quantity }}</span>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="discount">
+                <th mat-header-cell *matHeaderCellDef>Remise</th>
+                <td mat-cell *matCellDef="let item">
+                  <span class="discount">{{ item.discount * 100 | number:'1.0-0' }}%</span>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="total">
+                <th mat-header-cell *matHeaderCellDef>Total</th>
+                <td mat-cell *matCellDef="let item">
+                  <span class="item-total">
+                    {{ (item.price * item.quantity * (1 - item.discount)) | currency:'EUR':'symbol':'1.2-2' }}
+                  </span>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+
+            <mat-divider></mat-divider>
+
+            <div class="total-section">
+              <div class="total-row">
+                <span class="total-label">Total de la commande:</span>
+                <span class="total-amount">{{ calculateTotal() | currency:'EUR':'symbol':'1.2-2' }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div *ngIf="!loading && !order" class="no-data">
+        <mat-icon>error_outline</mat-icon>
+        <p>Commande non trouvée</p>
+        <button mat-raised-button color="primary" routerLink="/orders">
+          Retour aux commandes
+        </button>
+      </div>
+    </div>

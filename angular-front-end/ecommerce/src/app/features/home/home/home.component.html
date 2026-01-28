@@ -1,0 +1,104 @@
+ <div class="home-container">
+      <div class="hero">
+        <h1 class="hero-title">Bienvenue sur E-Commerce Platform</h1>
+        <p class="hero-subtitle">Système de gestion microservices moderne</p>
+        <div class="hero-badges">
+          <span class="badge">Spring Boot 4.0</span>
+          <span class="badge">Angular 17</span>
+          <span class="badge">Consul</span>
+          <span class="badge">Vault</span>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <mat-card class="feature-card customers">
+          <div class="card-icon">
+            <mat-icon>people</mat-icon>
+          </div>
+          <mat-card-header>
+            <mat-card-title>Gestion Clients</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Gérez facilement votre base de clients avec une interface intuitive</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary" routerLink="/customers">
+              Accéder
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+
+        <mat-card class="feature-card products">
+          <div class="card-icon">
+            <mat-icon>inventory_2</mat-icon>
+          </div>
+          <mat-card-header>
+            <mat-card-title>Catalogue Produits</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Consultez et gérez votre inventaire de produits en temps réel</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary" routerLink="/products">
+              Accéder
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+
+        <mat-card class="feature-card orders">
+          <div class="card-icon">
+            <mat-icon>receipt_long</mat-icon>
+          </div>
+          <mat-card-header>
+            <mat-card-title>Commandes</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Suivez et gérez toutes vos commandes depuis un seul endroit</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary" routerLink="/orders">
+              Accéder
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <div class="architecture">
+        <h2>Architecture Microservices</h2>
+        <div class="services-grid">
+          <div class="service-box">
+            <mat-icon>cloud</mat-icon>
+            <h3>Gateway Service</h3>
+            <p>:9999</p>
+          </div>
+          <div class="service-box">
+            <mat-icon>settings</mat-icon>
+            <h3>Config Service</h3>
+            <p>:8888</p>
+          </div>
+          <div class="service-box">
+            <mat-icon>people</mat-icon>
+            <h3>Customer Service</h3>
+            <p>:8081</p>
+          </div>
+          <div class="service-box">
+            <mat-icon>inventory</mat-icon>
+            <h3>Inventory Service</h3>
+            <p>:8082</p>
+          </div>
+          <div class="service-box">
+            <mat-icon>shopping_cart</mat-icon>
+            <h3>Order Service</h3>
+            <p>:8083</p>
+          </div>
+          <div class="service-box">
+            <mat-icon>receipt</mat-icon>
+            <h3>Billing Service</h3>
+            <p>:8084</p>
+          </div>
+        </div>
+      </div>
+    </div>

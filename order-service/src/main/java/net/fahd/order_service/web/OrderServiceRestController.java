@@ -63,5 +63,10 @@ public class OrderServiceRestController {
           return orders;
      }
 
+     @GetMapping("/by-customer/{customerId}")
+     public List<Order> ordersByCustomer(@PathVariable Long customerId) {
+          return orderRepository.findByCustomerId(customerId);
+     }
+
 }
 
